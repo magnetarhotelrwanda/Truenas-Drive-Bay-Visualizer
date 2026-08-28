@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  bay-viewer:
+    build: .
+    image: bay-viewer:latest
+    container_name: bay-viewer
+    privileged: true          # needed for /dev/bsg and raw SCSI access
+    devices:
+      - "/dev:/dev"
+    volumes:
+      # Bind-mount the host's sas3ircu binary in — it's proprietary Broadcom
+      # software, not something we can apt-install into the container.
+      # Adjust the host path if `which sas3ircu` on TrueNAS returns something else.
+      - "/usr/sbin/sas3ircu:/usr/local/bin/sas3ircu:ro"
+      # Persists layout settings (cols/rows/direction) edited from the web UI
+      # across container rebuilds/restarts.
+      - "./data:/app/data"
+    environment:
+      - CONTROLLER_INDEX=0
+      - BAY_COLS=4
+      - BAY_ROWS=6
+      - SAS3IRCU_BIN=/usr/local/bin/sas3ircu
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

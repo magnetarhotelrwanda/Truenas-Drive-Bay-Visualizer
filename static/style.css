@@ -1,0 +1,162 @@
+* { box-sizing: border-box; }
+body {
+  background: #17181c;
+  color: #e6e6e6;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #2c2d33;
+}
+header h1 { font-size: 20px; margin: 0; }
+.header-actions { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #9a9a9a; }
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+button.danger { background: #b91c1c; }
+button.danger:hover { background: #991b1b; }
+
+.error-banner {
+  background: #7c2d12;
+  color: #fed7aa;
+  padding: 10px 24px;
+  font-size: 13px;
+}
+.hidden { display: none !important; }
+
+main { padding: 24px; }
+
+.bay-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 90px);
+  grid-template-rows: repeat(var(--rows), 60px);
+  gap: 8px;
+  max-width: max-content;
+}
+
+.bay {
+  border: 2px solid #3a3b42;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  background: #1f2024;
+  transition: transform 0.1s ease;
+}
+.bay:hover { transform: scale(1.04); border-color: #6b6c75; }
+
+.bay .slot-num { font-size: 10px; color: #7c7d85; }
+.bay .serial { font-size: 10px; color: #cfcfcf; margin-top: 2px; text-align: center; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 82px; }
+
+.bay.empty { background: #1a1b1e; border-style: dashed; color: #55565d; }
+.bay.ready { border-color: #16a34a; }
+.bay.ready .slot-num { color: #4ade80; }
+.bay.warning { border-color: #d97706; }
+.bay.fault { border-color: #dc2626; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: #202124;
+  border: 1px solid #3a3b42;
+  border-radius: 8px;
+  padding: 24px;
+  width: 420px;
+  max-width: 90vw;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  font-size: 20px;
+  color: #9a9a9a;
+  padding: 4px 8px;
+}
+.modal-close:hover { color: white; background: none; }
+
+#modal-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+#modal-table td { padding: 4px 0; border-bottom: 1px solid #2c2d33; }
+#modal-table td:first-child { color: #9a9a9a; width: 40%; }
+
+.modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+#locate-stop-btn { background: #3a3b42; }
+#locate-stop-btn:hover { background: #4a4b52; }
+
+#locate-status { margin-top: 12px; font-size: 12px; color: #9a9a9a; white-space: pre-wrap; }
+
+.field-label { display: block; font-size: 13px; color: #9a9a9a; margin: 16px 0 6px; }
+.field-label:first-of-type { margin-top: 4px; }
+
+.slider-row { display: flex; align-items: center; gap: 12px; }
+.slider-row input[type="range"] { flex: 1; accent-color: #2563eb; }
+.slider-value { min-width: 24px; text-align: right; font-size: 13px; color: #e6e6e6; }
+
+.toggle-group { display: flex; gap: 6px; }
+.field-hint { font-size: 11px; color: #7c7d85; margin: 4px 0 0; line-height: 1.4; }
+.toggle-option {
+  flex: 1;
+  background: #2a2b30;
+  color: #9a9a9a;
+  border: 1px solid #3a3b42;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.toggle-option:hover { background: #34353c; }
+.toggle-option.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.panel-divider { border: none; border-top: 1px solid #2c2d33; margin: 24px 0 16px; }
+
+.cert-info { font-size: 13px; color: #cfcfcf; margin-bottom: 8px; }
+.cert-warning {
+  font-size: 12px;
+  color: #fbbf24;
+  background: #422006;
+  border: 1px solid #78350f;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+}
+
+.upload-row { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.file-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #9a9a9a;
+}
+.file-label input[type="file"] {
+  font-size: 12px;
+  color: #cfcfcf;
+}
+
+#cert-status { margin-top: 10px; font-size: 12px; color: #9a9a9a; white-space: pre-wrap; }
+
+.smart-loading { color: #7c7d85; font-style: italic; font-size: 12px; }

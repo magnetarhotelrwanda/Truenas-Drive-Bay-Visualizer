@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Drive Bay Viewer — VILLAS-NAS-01</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Drive Bay Viewer</h1>
+    <div class="header-actions">
+      <span id="last-updated"></span>
+      <button id="refresh-btn">Refresh</button>
+      <button id="edit-btn">Edit layout</button>
+    </div>
+  </header>
+
+  <div id="error-banner" class="error-banner hidden"></div>
+
+  <main>
+    <div id="bay-grid" class="bay-grid" style="--cols: {{ cols }}; --rows: {{ rows }};"></div>
+  </main>
+
+  <div id="settings-panel" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="settings-close">&times;</button>
+      <h2>Edit layout</h2>
+
+      <label class="field-label">Width (bays across)</label>
+      <div class="slider-row">
+        <input type="range" id="cols-slider" min="1" max="20" value="4">
+        <span id="cols-value" class="slider-value">4</span>
+      </div>
+
+      <label class="field-label">Height (bays down)</label>
+      <div class="slider-row">
+        <input type="range" id="rows-slider" min="1" max="20" value="6">
+        <span id="rows-value" class="slider-value">6</span>
+      </div>
+
+      <label class="field-label">Numbering direction — across</label>
+      <div class="toggle-group" id="h-dir-toggle">
+        <button data-value="ltr" class="toggle-option active">Left → Right</button>
+        <button data-value="rtl" class="toggle-option">Right → Left</button>
+      </div>
+
+      <label class="field-label">Flip numbering within first N rows (0 = no flip)</label>
+      <div class="slider-row">
+        <input type="range" id="flip-rows-slider" min="0" max="20" value="3">
+        <span id="flip-rows-value" class="slider-value">3</span>
+      </div>
+      <div class="field-hint">
+        Use this if a section of the chassis has reversed row order (numbering
+        counts up from the bottom of that section) while the rest reads
+        normally. Set N to how many rows, from the top, are reversed — 0 for
+        no flip anywhere, or equal to Height for the whole grid flipped.
+      </div>
+
+      <div class="modal-actions">
+        <button id="settings-save">Save</button>
+      </div>
+
+      <hr class="panel-divider">
+      <h2>TLS certificate</h2>
+      <div id="cert-info" class="cert-info"></div>
+      <div class="cert-warning">⚠️ Regenerating or uploading a certificate restarts the app (a few seconds of downtime) to apply it.</div>
+
+      <div class="modal-actions">
+        <button id="cert-regenerate-btn">Regenerate self-signed cert</button>
+      </div>
+
+      <label class="field-label">Or upload your own certificate</label>
+      <div class="upload-row">
+        <label class="file-label">Cert (.pem/.crt) <input type="file" id="cert-file-input" accept=".pem,.crt"></label>
+        <label class="file-label">Key (.pem/.key) <input type="file" id="key-file-input" accept=".pem,.key"></label>
+      </div>
+      <div class="modal-actions">
+        <button id="cert-upload-btn">Upload certificate</button>
+      </div>
+      <div id="cert-status"></div>
+    </div>
+  </div>
+
+  <div id="drive-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <h2 id="modal-title">Slot</h2>
+      <table id="modal-table"></table>
+      <div class="modal-actions">
+        <button id="locate-btn">Locate (LED on)</button>
+        <button id="locate-stop-btn">Stop locate (LED off)</button>
+      </div>
+      <div id="locate-status"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
